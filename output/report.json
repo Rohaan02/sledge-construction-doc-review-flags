@@ -1,0 +1,1036 @@
+{
+  "generatedAt": "2026-12-15T05:44:00.927Z",
+  "documents": [
+    {
+      "id": "coi_apex.txt",
+      "type": "insurance_certificate",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Apex Electrical LLC",
+          "raw": "Apex Electrical LLC",
+          "confidence": 0.9
+        },
+        "policyNumber": {
+          "value": "GL-4452190",
+          "raw": "GL-4452190",
+          "confidence": 0.9
+        },
+        "coverageType": {
+          "value": "General Liability",
+          "raw": "General Liability",
+          "confidence": 0.9
+        },
+        "effectiveDate": {
+          "value": "2025-06-01",
+          "raw": "06/01/2025",
+          "confidence": 0.9,
+          "ambiguous": true
+        },
+        "expirationDate": {
+          "value": "2026-06-01",
+          "raw": "06/01/2026",
+          "confidence": 0.9,
+          "ambiguous": true
+        },
+        "glLimit": {
+          "value": 1000000,
+          "raw": "$1,000,000",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "coi_apex.txt",
+          "code": "AMBIGUOUS_DATE",
+          "severity": "info",
+          "message": "\"06/01/2025\" could be MM/DD or DD/MM; read as MM/DD (2025-06-01). Confirm.",
+          "field": "effectiveDate"
+        },
+        {
+          "docId": "coi_apex.txt",
+          "code": "AMBIGUOUS_DATE",
+          "severity": "info",
+          "message": "\"06/01/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-06-01). Confirm.",
+          "field": "expirationDate"
+        }
+      ]
+    },
+    {
+      "id": "coi_bluepeak.txt",
+      "type": "insurance_certificate",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Blue Peak Concrete Inc",
+          "raw": "Blue Peak Concrete Inc",
+          "confidence": 0.9
+        },
+        "policyNumber": {
+          "value": "GL-7731002",
+          "raw": "GL-7731002",
+          "confidence": 0.9
+        },
+        "coverageType": {
+          "value": "General Liability",
+          "raw": "General Liability",
+          "confidence": 0.9
+        },
+        "effectiveDate": {
+          "value": "2025-01-15",
+          "raw": "01/15/2025",
+          "confidence": 0.9
+        },
+        "expirationDate": {
+          "value": "2026-01-15",
+          "raw": "01/15/2026",
+          "confidence": 0.9
+        },
+        "glLimit": {
+          "value": 2000000,
+          "raw": "$2,000,000",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "coi_bluepeak.txt",
+          "code": "VENDOR_NAME_VARIANT",
+          "severity": "warning",
+          "message": "Vendor \"Blue Peak Concrete Inc\" appears under 2 spellings across documents: Blue Peak Concrete Inc | BluePeak Concrete, Inc..",
+          "field": "vendor",
+          "relatedDocIds": [
+            "inv_003_bluepeak.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract_summit.txt",
+      "type": "contract",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Summit Steelworks LLC",
+          "raw": "Summit Steelworks LLC",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "effectiveDate": {
+          "value": "2026-01-10",
+          "raw": "01/10/2026",
+          "confidence": 0.9,
+          "ambiguous": true
+        },
+        "contractAmount": {
+          "value": 38500,
+          "raw": "$38,500.00",
+          "confidence": 0.9
+        },
+        "retainagePct": {
+          "value": 10,
+          "raw": "10%",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "contract_summit.txt",
+          "code": "AMBIGUOUS_DATE",
+          "severity": "info",
+          "message": "\"01/10/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-01-10). Confirm.",
+          "field": "effectiveDate"
+        },
+        {
+          "docId": "contract_summit.txt",
+          "code": "VENDOR_NAME_VARIANT",
+          "severity": "warning",
+          "message": "Vendor \"Summit Steelworks LLC\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+          "field": "vendor",
+          "relatedDocIds": [
+            "inv_004_summit.txt",
+            "po_7785.txt"
+          ]
+        },
+        {
+          "docId": "contract_summit.txt",
+          "code": "BILLING_EXCEEDS_CONTRACT",
+          "severity": "error",
+          "message": "Invoices on file total $41,300.00, which exceeds the contract amount $38,500.00 by $2,800.00; check for an approved change order.",
+          "field": "contractAmount",
+          "relatedDocIds": [
+            "inv_004_summit.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inv_001_apex.txt",
+      "type": "invoice",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "APEX ELECTRICAL LLC",
+          "raw": "APEX ELECTRICAL LLC",
+          "confidence": 0.65
+        },
+        "invoiceNumber": {
+          "value": "INV-2041",
+          "raw": "INV-2041",
+          "confidence": 0.9
+        },
+        "invoiceDate": {
+          "value": "2026-03-14",
+          "raw": "03/14/2026",
+          "confidence": 0.9
+        },
+        "dueDate": {
+          "value": "2026-04-13",
+          "raw": "04/13/2026",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": "PO-7781",
+          "raw": "PO-7781",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "subtotal": {
+          "value": 12450,
+          "raw": "$12,450.00",
+          "confidence": 0.9
+        },
+        "tax": {
+          "value": 0,
+          "raw": "$0.00",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 12450,
+          "raw": "$12,450.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [
+        {
+          "description": "Rough-in wiring, level 2",
+          "amount": 9200
+        },
+        {
+          "description": "Panel installation",
+          "amount": 3250
+        }
+      ],
+      "flags": [
+        {
+          "docId": "inv_001_apex.txt",
+          "code": "DUPLICATE_INVOICE_NUMBER",
+          "severity": "error",
+          "message": "Invoice INV-2041 appears 2 times with conflicting totals ($12,450.00 vs $13,200.00).",
+          "field": "invoiceNumber",
+          "relatedDocIds": [
+            "inv_002_apex_resent.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inv_002_apex_resent.txt",
+      "type": "invoice",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "APEX ELECTRICAL LLC",
+          "raw": "APEX ELECTRICAL LLC",
+          "confidence": 0.65
+        },
+        "invoiceNumber": {
+          "value": "INV-2041",
+          "raw": "INV-2041",
+          "confidence": 0.9
+        },
+        "invoiceDate": {
+          "value": "2026-03-14",
+          "raw": "03/14/2026",
+          "confidence": 0.9
+        },
+        "dueDate": {
+          "value": "2026-04-13",
+          "raw": "04/13/2026",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": "PO-7781",
+          "raw": "PO-7781",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "subtotal": {
+          "value": 13200,
+          "raw": "$13,200.00",
+          "confidence": 0.9
+        },
+        "tax": {
+          "value": 0,
+          "raw": "$0.00",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 13200,
+          "raw": "$13,200.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [
+        {
+          "description": "Rough-in wiring, level 2",
+          "amount": 9200
+        },
+        {
+          "description": "Panel installation + extra",
+          "amount": 4000
+        }
+      ],
+      "flags": [
+        {
+          "docId": "inv_002_apex_resent.txt",
+          "code": "DUPLICATE_INVOICE_NUMBER",
+          "severity": "error",
+          "message": "Invoice INV-2041 appears 2 times with conflicting totals ($12,450.00 vs $13,200.00).",
+          "field": "invoiceNumber",
+          "relatedDocIds": [
+            "inv_001_apex.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inv_003_bluepeak.txt",
+      "type": "invoice",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "BluePeak Concrete, Inc.",
+          "raw": "BluePeak Concrete, Inc.",
+          "confidence": 0.65
+        },
+        "invoiceNumber": {
+          "value": "889",
+          "raw": "889",
+          "confidence": 0.9
+        },
+        "invoiceDate": {
+          "value": "2026-03-03",
+          "raw": "March 3, 2026",
+          "confidence": 0.9
+        },
+        "dueDate": {
+          "value": "2026-02-28",
+          "raw": "02/28/2026",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": "PO-7790",
+          "raw": "PO-7790",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "subtotal": {
+          "value": 8200,
+          "raw": "$8,200.00",
+          "confidence": 0.9
+        },
+        "tax": {
+          "value": 656,
+          "raw": "$656.00",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 8956,
+          "raw": "$8,956.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [
+        {
+          "description": "Foundation pour, 120 CY",
+          "amount": 6800
+        },
+        {
+          "description": "Pump truck",
+          "amount": 1400
+        }
+      ],
+      "flags": [
+        {
+          "docId": "inv_003_bluepeak.txt",
+          "code": "INVOICE_TOTAL_MISMATCH",
+          "severity": "error",
+          "message": "Subtotal $8,200.00 + tax $656.00 = $8,856.00, but total says $8,956.00 (off by $100.00).",
+          "field": "total"
+        },
+        {
+          "docId": "inv_003_bluepeak.txt",
+          "code": "DUE_BEFORE_INVOICE_DATE",
+          "severity": "error",
+          "message": "Due date 2026-02-28 is before invoice date 2026-03-03.",
+          "field": "dueDate"
+        },
+        {
+          "docId": "inv_003_bluepeak.txt",
+          "code": "VENDOR_NAME_VARIANT",
+          "severity": "warning",
+          "message": "Vendor \"BluePeak Concrete, Inc.\" appears under 2 spellings across documents: Blue Peak Concrete Inc | BluePeak Concrete, Inc..",
+          "field": "vendor",
+          "relatedDocIds": [
+            "coi_bluepeak.txt"
+          ]
+        },
+        {
+          "docId": "inv_003_bluepeak.txt",
+          "code": "PO_NOT_FOUND",
+          "severity": "error",
+          "message": "Invoice references PO-7790, which is not in the document set.",
+          "field": "poNumber"
+        },
+        {
+          "docId": "inv_003_bluepeak.txt",
+          "code": "INSURANCE_NOT_ACTIVE_AT_INVOICE_DATE",
+          "severity": "error",
+          "message": "No insurance policy for this vendor covers the invoice date 2026-03-03 (latest expiration: 2026-01-15).",
+          "field": "invoiceDate",
+          "relatedDocIds": [
+            "coi_bluepeak.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inv_004_summit.txt",
+      "type": "invoice",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Summit Steel Works",
+          "raw": "Summit Steel Works",
+          "confidence": 0.65
+        },
+        "invoiceNumber": {
+          "value": null,
+          "raw": null,
+          "confidence": 0
+        },
+        "invoiceDate": {
+          "value": null,
+          "raw": "______ (illegible)",
+          "confidence": 0.3
+        },
+        "dueDate": {
+          "value": null,
+          "raw": null,
+          "confidence": 0
+        },
+        "poNumber": {
+          "value": "PO-7785",
+          "raw": "PO-7785",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "subtotal": {
+          "value": 41300,
+          "raw": "$41,300.00",
+          "confidence": 0.9
+        },
+        "tax": {
+          "value": 0,
+          "raw": "$0.00",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 41300,
+          "raw": "$41,300.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [
+        {
+          "description": "Structural steel, tier 1",
+          "amount": 28800
+        },
+        {
+          "description": "Erection labor",
+          "amount": 12500
+        }
+      ],
+      "flags": [
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "MISSING_FIELD",
+          "severity": "error",
+          "message": "invoiceNumber was not found in the document.",
+          "field": "invoiceNumber"
+        },
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "UNPARSEABLE_VALUE",
+          "severity": "error",
+          "message": "Found \"______ (illegible)\" for invoiceDate but could not read it as a valid value.",
+          "field": "invoiceDate"
+        },
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "MISSING_FIELD",
+          "severity": "warning",
+          "message": "dueDate was not found in the document.",
+          "field": "dueDate"
+        },
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "VENDOR_NAME_VARIANT",
+          "severity": "warning",
+          "message": "Vendor \"Summit Steel Works\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+          "field": "vendor",
+          "relatedDocIds": [
+            "contract_summit.txt",
+            "po_7785.txt"
+          ]
+        },
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "INVOICE_EXCEEDS_PO",
+          "severity": "error",
+          "message": "Invoice total $41,300.00 exceeds PO-7785 amount $40,000.00 by $1,300.00.",
+          "field": "total",
+          "relatedDocIds": [
+            "po_7785.txt"
+          ]
+        },
+        {
+          "docId": "inv_004_summit.txt",
+          "code": "NO_INSURANCE_ON_FILE",
+          "severity": "warning",
+          "message": "No certificate of insurance on file for \"Summit Steel Works\".",
+          "field": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "inv_005_greenline.txt",
+      "type": "invoice",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "GreenLine Excavation Co.",
+          "raw": "GreenLine Excavation Co.",
+          "confidence": 0.65
+        },
+        "invoiceNumber": {
+          "value": "GL-0093",
+          "raw": "GL-0093",
+          "confidence": 0.9
+        },
+        "invoiceDate": {
+          "value": "2026-04-05",
+          "raw": "04/05/2026",
+          "confidence": 0.9,
+          "ambiguous": true
+        },
+        "dueDate": {
+          "value": "2026-05-05",
+          "raw": "05/05/2026",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": null,
+          "raw": null,
+          "confidence": 0
+        },
+        "project": {
+          "value": "Lakeside Warehouse",
+          "raw": "Lakeside Warehouse",
+          "confidence": 0.9
+        },
+        "subtotal": {
+          "value": 3740.5,
+          "raw": "USD 3,740.50",
+          "confidence": 0.9
+        },
+        "tax": {
+          "value": null,
+          "raw": null,
+          "confidence": 0
+        },
+        "total": {
+          "value": 3740.5,
+          "raw": "USD 3,740.50",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [
+        {
+          "description": "Site grading",
+          "amount": 3100.5
+        },
+        {
+          "description": "Haul-off",
+          "amount": 640
+        }
+      ],
+      "flags": [
+        {
+          "docId": "inv_005_greenline.txt",
+          "code": "MISSING_FIELD",
+          "severity": "warning",
+          "message": "poNumber was not found in the document.",
+          "field": "poNumber"
+        },
+        {
+          "docId": "inv_005_greenline.txt",
+          "code": "AMBIGUOUS_DATE",
+          "severity": "info",
+          "message": "\"04/05/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-04-05). Confirm.",
+          "field": "invoiceDate"
+        },
+        {
+          "docId": "inv_005_greenline.txt",
+          "code": "NO_INSURANCE_ON_FILE",
+          "severity": "warning",
+          "message": "No certificate of insurance on file for \"GreenLine Excavation Co.\".",
+          "field": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "lien_waiver_apex.txt",
+      "type": "lien_waiver",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Apex Electrical LLC",
+          "raw": "Apex Electrical LLC",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "throughDate": {
+          "value": "2026-03-01",
+          "raw": "03/01/2026",
+          "confidence": 0.9,
+          "ambiguous": true
+        },
+        "amount": {
+          "value": 12450,
+          "raw": "$12,450.00",
+          "confidence": 0.9
+        },
+        "signed": {
+          "value": false,
+          "raw": "____________",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "lien_waiver_apex.txt",
+          "code": "AMBIGUOUS_DATE",
+          "severity": "info",
+          "message": "\"03/01/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-03-01). Confirm.",
+          "field": "throughDate"
+        },
+        {
+          "docId": "lien_waiver_apex.txt",
+          "code": "LIEN_WAIVER_UNSIGNED",
+          "severity": "error",
+          "message": "Lien waiver has no signature; it is not enforceable until signed.",
+          "field": "signed"
+        }
+      ]
+    },
+    {
+      "id": "note_misc.txt",
+      "type": "unknown",
+      "typeConfidence": 0,
+      "fields": {},
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "note_misc.txt",
+          "code": "UNKNOWN_DOCUMENT_TYPE",
+          "severity": "warning",
+          "message": "Could not classify this document as an invoice, PO, contract, COI or lien waiver; route to manual triage."
+        }
+      ]
+    },
+    {
+      "id": "po_7781.txt",
+      "type": "purchase_order",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Apex Electrical, LLC",
+          "raw": "Apex Electrical, LLC",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": "PO-7781",
+          "raw": "PO-7781",
+          "confidence": 0.9
+        },
+        "issueDate": {
+          "value": "2026-02-20",
+          "raw": "02/20/2026",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 15000,
+          "raw": "$15,000.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": []
+    },
+    {
+      "id": "po_7785.txt",
+      "type": "purchase_order",
+      "typeConfidence": 1,
+      "fields": {
+        "vendor": {
+          "value": "Summit Steelworks LLC",
+          "raw": "Summit Steelworks LLC",
+          "confidence": 0.9
+        },
+        "poNumber": {
+          "value": "PO-7785",
+          "raw": "PO-7785",
+          "confidence": 0.9
+        },
+        "issueDate": {
+          "value": "2026-01-22",
+          "raw": "2026-01-22",
+          "confidence": 0.9
+        },
+        "project": {
+          "value": "Riverside Medical Center",
+          "raw": "Riverside Medical Center",
+          "confidence": 0.9
+        },
+        "total": {
+          "value": 40000,
+          "raw": "$40,000.00",
+          "confidence": 0.9
+        }
+      },
+      "lineItems": [],
+      "flags": [
+        {
+          "docId": "po_7785.txt",
+          "code": "VENDOR_NAME_VARIANT",
+          "severity": "warning",
+          "message": "Vendor \"Summit Steelworks LLC\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+          "field": "vendor",
+          "relatedDocIds": [
+            "contract_summit.txt",
+            "inv_004_summit.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "docId": "contract_summit.txt",
+      "code": "BILLING_EXCEEDS_CONTRACT",
+      "severity": "error",
+      "message": "Invoices on file total $41,300.00, which exceeds the contract amount $38,500.00 by $2,800.00; check for an approved change order.",
+      "field": "contractAmount",
+      "relatedDocIds": [
+        "inv_004_summit.txt"
+      ]
+    },
+    {
+      "docId": "inv_001_apex.txt",
+      "code": "DUPLICATE_INVOICE_NUMBER",
+      "severity": "error",
+      "message": "Invoice INV-2041 appears 2 times with conflicting totals ($12,450.00 vs $13,200.00).",
+      "field": "invoiceNumber",
+      "relatedDocIds": [
+        "inv_002_apex_resent.txt"
+      ]
+    },
+    {
+      "docId": "inv_002_apex_resent.txt",
+      "code": "DUPLICATE_INVOICE_NUMBER",
+      "severity": "error",
+      "message": "Invoice INV-2041 appears 2 times with conflicting totals ($12,450.00 vs $13,200.00).",
+      "field": "invoiceNumber",
+      "relatedDocIds": [
+        "inv_001_apex.txt"
+      ]
+    },
+    {
+      "docId": "inv_003_bluepeak.txt",
+      "code": "INVOICE_TOTAL_MISMATCH",
+      "severity": "error",
+      "message": "Subtotal $8,200.00 + tax $656.00 = $8,856.00, but total says $8,956.00 (off by $100.00).",
+      "field": "total"
+    },
+    {
+      "docId": "inv_003_bluepeak.txt",
+      "code": "DUE_BEFORE_INVOICE_DATE",
+      "severity": "error",
+      "message": "Due date 2026-02-28 is before invoice date 2026-03-03.",
+      "field": "dueDate"
+    },
+    {
+      "docId": "inv_003_bluepeak.txt",
+      "code": "PO_NOT_FOUND",
+      "severity": "error",
+      "message": "Invoice references PO-7790, which is not in the document set.",
+      "field": "poNumber"
+    },
+    {
+      "docId": "inv_003_bluepeak.txt",
+      "code": "INSURANCE_NOT_ACTIVE_AT_INVOICE_DATE",
+      "severity": "error",
+      "message": "No insurance policy for this vendor covers the invoice date 2026-03-03 (latest expiration: 2026-01-15).",
+      "field": "invoiceDate",
+      "relatedDocIds": [
+        "coi_bluepeak.txt"
+      ]
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "MISSING_FIELD",
+      "severity": "error",
+      "message": "invoiceNumber was not found in the document.",
+      "field": "invoiceNumber"
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "UNPARSEABLE_VALUE",
+      "severity": "error",
+      "message": "Found \"______ (illegible)\" for invoiceDate but could not read it as a valid value.",
+      "field": "invoiceDate"
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "INVOICE_EXCEEDS_PO",
+      "severity": "error",
+      "message": "Invoice total $41,300.00 exceeds PO-7785 amount $40,000.00 by $1,300.00.",
+      "field": "total",
+      "relatedDocIds": [
+        "po_7785.txt"
+      ]
+    },
+    {
+      "docId": "lien_waiver_apex.txt",
+      "code": "LIEN_WAIVER_UNSIGNED",
+      "severity": "error",
+      "message": "Lien waiver has no signature; it is not enforceable until signed.",
+      "field": "signed"
+    },
+    {
+      "docId": "coi_bluepeak.txt",
+      "code": "VENDOR_NAME_VARIANT",
+      "severity": "warning",
+      "message": "Vendor \"Blue Peak Concrete Inc\" appears under 2 spellings across documents: Blue Peak Concrete Inc | BluePeak Concrete, Inc..",
+      "field": "vendor",
+      "relatedDocIds": [
+        "inv_003_bluepeak.txt"
+      ]
+    },
+    {
+      "docId": "contract_summit.txt",
+      "code": "VENDOR_NAME_VARIANT",
+      "severity": "warning",
+      "message": "Vendor \"Summit Steelworks LLC\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+      "field": "vendor",
+      "relatedDocIds": [
+        "inv_004_summit.txt",
+        "po_7785.txt"
+      ]
+    },
+    {
+      "docId": "inv_003_bluepeak.txt",
+      "code": "VENDOR_NAME_VARIANT",
+      "severity": "warning",
+      "message": "Vendor \"BluePeak Concrete, Inc.\" appears under 2 spellings across documents: Blue Peak Concrete Inc | BluePeak Concrete, Inc..",
+      "field": "vendor",
+      "relatedDocIds": [
+        "coi_bluepeak.txt"
+      ]
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "MISSING_FIELD",
+      "severity": "warning",
+      "message": "dueDate was not found in the document.",
+      "field": "dueDate"
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "VENDOR_NAME_VARIANT",
+      "severity": "warning",
+      "message": "Vendor \"Summit Steel Works\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+      "field": "vendor",
+      "relatedDocIds": [
+        "contract_summit.txt",
+        "po_7785.txt"
+      ]
+    },
+    {
+      "docId": "inv_004_summit.txt",
+      "code": "NO_INSURANCE_ON_FILE",
+      "severity": "warning",
+      "message": "No certificate of insurance on file for \"Summit Steel Works\".",
+      "field": "vendor"
+    },
+    {
+      "docId": "inv_005_greenline.txt",
+      "code": "MISSING_FIELD",
+      "severity": "warning",
+      "message": "poNumber was not found in the document.",
+      "field": "poNumber"
+    },
+    {
+      "docId": "inv_005_greenline.txt",
+      "code": "NO_INSURANCE_ON_FILE",
+      "severity": "warning",
+      "message": "No certificate of insurance on file for \"GreenLine Excavation Co.\".",
+      "field": "vendor"
+    },
+    {
+      "docId": "note_misc.txt",
+      "code": "UNKNOWN_DOCUMENT_TYPE",
+      "severity": "warning",
+      "message": "Could not classify this document as an invoice, PO, contract, COI or lien waiver; route to manual triage."
+    },
+    {
+      "docId": "po_7785.txt",
+      "code": "VENDOR_NAME_VARIANT",
+      "severity": "warning",
+      "message": "Vendor \"Summit Steelworks LLC\" appears under 2 spellings across documents: Summit Steelworks LLC | Summit Steel Works.",
+      "field": "vendor",
+      "relatedDocIds": [
+        "contract_summit.txt",
+        "inv_004_summit.txt"
+      ]
+    },
+    {
+      "docId": "coi_apex.txt",
+      "code": "AMBIGUOUS_DATE",
+      "severity": "info",
+      "message": "\"06/01/2025\" could be MM/DD or DD/MM; read as MM/DD (2025-06-01). Confirm.",
+      "field": "effectiveDate"
+    },
+    {
+      "docId": "coi_apex.txt",
+      "code": "AMBIGUOUS_DATE",
+      "severity": "info",
+      "message": "\"06/01/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-06-01). Confirm.",
+      "field": "expirationDate"
+    },
+    {
+      "docId": "contract_summit.txt",
+      "code": "AMBIGUOUS_DATE",
+      "severity": "info",
+      "message": "\"01/10/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-01-10). Confirm.",
+      "field": "effectiveDate"
+    },
+    {
+      "docId": "inv_005_greenline.txt",
+      "code": "AMBIGUOUS_DATE",
+      "severity": "info",
+      "message": "\"04/05/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-04-05). Confirm.",
+      "field": "invoiceDate"
+    },
+    {
+      "docId": "lien_waiver_apex.txt",
+      "code": "AMBIGUOUS_DATE",
+      "severity": "info",
+      "message": "\"03/01/2026\" could be MM/DD or DD/MM; read as MM/DD (2026-03-01). Confirm.",
+      "field": "throughDate"
+    }
+  ],
+  "summary": {
+    "documents": 12,
+    "byType": {
+      "insurance_certificate": 2,
+      "contract": 1,
+      "invoice": 5,
+      "lien_waiver": 1,
+      "unknown": 1,
+      "purchase_order": 2
+    },
+    "flagsBySeverity": {
+      "error": 11,
+      "warning": 10,
+      "info": 5
+    },
+    "flagsByCode": {
+      "BILLING_EXCEEDS_CONTRACT": 1,
+      "DUPLICATE_INVOICE_NUMBER": 2,
+      "INVOICE_TOTAL_MISMATCH": 1,
+      "DUE_BEFORE_INVOICE_DATE": 1,
+      "PO_NOT_FOUND": 1,
+      "INSURANCE_NOT_ACTIVE_AT_INVOICE_DATE": 1,
+      "MISSING_FIELD": 3,
+      "UNPARSEABLE_VALUE": 1,
+      "INVOICE_EXCEEDS_PO": 1,
+      "LIEN_WAIVER_UNSIGNED": 1,
+      "VENDOR_NAME_VARIANT": 5,
+      "NO_INSURANCE_ON_FILE": 2,
+      "UNKNOWN_DOCUMENT_TYPE": 1,
+      "AMBIGUOUS_DATE": 5
+    },
+    "docsNeedingReview": [
+      "coi_bluepeak.txt",
+      "contract_summit.txt",
+      "inv_001_apex.txt",
+      "inv_002_apex_resent.txt",
+      "inv_003_bluepeak.txt",
+      "inv_004_summit.txt",
+      "inv_005_greenline.txt",
+      "lien_waiver_apex.txt",
+      "note_misc.txt",
+      "po_7785.txt"
+    ],
+    "docsClean": [
+      "coi_apex.txt",
+      "po_7781.txt"
+    ]
+  }
+}

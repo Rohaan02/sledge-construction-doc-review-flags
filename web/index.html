@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction document review flags</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e3e3de; --err:#b42318; --warn:#b54708; --info:#475467; --accent:#1d4ed8; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ecece8; --muted:#9a9a94; --card:#1e1e1c; --line:#33332f; --err:#f97066; --warn:#fdb022; --info:#98a2b3; --accent:#7aa2ff; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } p.lead { color: var(--muted); margin: 0 0 16px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+  button, label.btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  label.btn.alt, button.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  input[type=file] { display:none; }
+  #summary { font-weight:600; margin: 8px 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .name { font-weight:600; word-break:break-all; } .type { color:var(--muted); font-size:13px; }
+  ul { list-style:none; margin:8px 0 0; padding:0; } li { margin:4px 0; }
+  .sev { display:inline-block; min-width:64px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .error .sev { color:var(--err); } .warning .sev { color:var(--warn); } .info .sev { color:var(--info); }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size:12.5px; } .clean { color:var(--muted); margin-top:6px; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  .tablewrap { overflow-x:auto; } table { border-collapse:collapse; font-size:13px; margin-top:6px; width:100%; }
+  td, th { border-bottom:1px solid var(--line); padding:4px 8px; text-align:left; vertical-align:top; } th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Construction document review flags</h1>
+  <p class="lead">Extracts fields from invoices, POs, subcontracts, insurance certificates and lien waivers, then flags missing or conflicting values. Runs entirely in your browser; nothing is uploaded.</p>
+  <div class="bar">
+    <button id="sample">Load sample set (12 documents)</button>
+    <label class="btn alt" for="files">Choose .txt files</label>
+    <input id="files" type="file" accept=".txt,text/plain" multiple>
+  </div>
+  <div id="summary"></div>
+  <div id="out"></div>
+</main>
+<script src="app.js"></script>
+<script>
+  const out = document.getElementById('out'), summary = document.getElementById('summary');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+  function render(report) {
+    out.replaceChildren();
+    const s = report.summary.flagsBySeverity;
+    summary.textContent = `${report.summary.documents} documents: ${s.error} errors, ${s.warning} warnings, ${s.info} info. ${report.summary.docsNeedingReview.length} need review.`;
+    for (const d of report.documents) {
+      const card = el('div', 'card'), head = el('div', 'head');
+      head.append(el('span', 'name', d.id), el('span', 'type', d.type.replace('_', ' ')));
+      card.append(head);
+      const flags = [...d.flags].sort((a, b) => ['error','warning','info'].indexOf(a.severity) - ['error','warning','info'].indexOf(b.severity));
+      if (!flags.length) card.append(el('div', 'clean', 'No flags.'));
+      else {
+        const ul = el('ul');
+        for (const f of flags) {
+          const li = el('li', f.severity);
+          li.append(el('span', 'sev', f.severity), el('span', 'code', f.code + ' '), document.createTextNode(f.message));
+          ul.append(li);
+        }
+        card.append(ul);
+      }
+      const entries = Object.entries(d.fields);
+      if (entries.length) {
+        const det = el('details'); det.append(el('summary', '', 'Extracted fields'));
+        const wrap = el('div', 'tablewrap'), table = el('table');
+        const hr = el('tr'); ['Field', 'Value', 'As written', 'Confidence'].forEach((h) => hr.append(el('th', '', h))); table.append(hr);
+        for (const [k, f] of entries) {
+          const tr = el('tr'); [k, f.value === null ? '' : String(f.value), f.raw ?? '', f.confidence.toFixed(2)].forEach((c) => tr.append(el('td', '', c))); table.append(tr);
+        }
+        wrap.append(table); det.append(wrap); card.append(det);
+      }
+      out.append(card);
+    }
+  }
+  const run = (inputs) => render(SledgeDocs.analyze(inputs));
+  document.getElementById('sample').onclick = async () => run(await (await fetch('samples.json')).json());
+  document.getElementById('files').onchange = async (e) =>
+    run(await Promise.all([...e.target.files].map(async (f) => ({ id: f.name, text: await f.text() }))));
+</script>
+</body>
+</html>
