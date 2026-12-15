@@ -1,0 +1,13 @@
+Summit Steel Works
+INVOICE
+Invoice Date: ______ (illegible)
+Project: Riverside Medical Center
+PO #: PO-7785
+Terms: Net 30
+
+- Structural steel, tier 1           $28,800.00
+- Erection labor                     $12,500.00
+
+Subtotal:   $41,300.00
+Tax:        $0.00
+Amount Due: $41,300.00

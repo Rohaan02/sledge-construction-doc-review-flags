@@ -1,0 +1,22 @@
+{
+  "name": "sledge-doc-extraction",
+  "version": "1.0.0",
+  "description": "Construction document field extraction with review flags",
+  "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
+    "extract": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build-web.mjs",
+    "start": "node scripts/build-web.mjs && node scripts/serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}

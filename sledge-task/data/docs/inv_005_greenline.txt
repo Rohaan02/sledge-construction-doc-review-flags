@@ -1,0 +1,13 @@
+GreenLine Excavation Co.
+INVOICE
+Invoice Number: GL-0093
+Invoice Date: 04/05/2026
+Due: 05/05/2026
+Project: Lakeside Warehouse
+
+Item                          Amt
+1. Site grading               USD 3,100.50
+2. Haul-off                   USD 640.00
+
+Subtotal USD 3,740.50
+Total Due: USD 3,740.50

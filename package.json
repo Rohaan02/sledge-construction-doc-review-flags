@@ -6,7 +6,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "extract": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/build-web.mjs"
+    "build": "node scripts/build-web.mjs",
+    "start": "node scripts/build-web.mjs && node scripts/serve.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,6 @@
+PURCHASE ORDER
+PO Number: PO-7785
+Issue Date: 2026-01-22
+Vendor: Summit Steelworks LLC
+Project: Riverside Medical Center
+Total: $40,000.00
